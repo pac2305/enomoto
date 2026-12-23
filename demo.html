@@ -204,6 +204,14 @@
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
+      text-decoration: underline;
+      text-decoration-color: var(--border);
+      text-underline-offset: 2px;
+    }
+
+    .pane-path:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
     }
 
     .pane-tools {
@@ -355,8 +363,8 @@
         <button type="button" class="seg-btn" data-layout-btn="owner" aria-pressed="false">Solo titolare</button>
       </div>
 
-      <span class="demo-note" title="I pannelli usano dati dimostrativi lato browser">
-        Demo locale · Dati statici
+      <span class="demo-note" title="I pannelli caricano gli URL live pubblicati su GitHub Pages">
+        Live GitHub Pages
       </span>
     </div>
   </header>
@@ -367,16 +375,16 @@
       <div class="pane-header">
         <div class="pane-identity">
           <span class="role-badge role-badge--customer">Cliente</span>
-          <span class="pane-path" id="customer-path">index.html</span>
+          <a class="pane-path" id="customer-path" href="https://pac2305.github.io/enomoto/" target="_blank" rel="noopener noreferrer">https://pac2305.github.io/enomoto/</a>
         </div>
 
         <div class="pane-tools">
           <label class="sr-only" for="customer-page-select">Pagina cliente</label>
           <select id="customer-page-select" class="pane-select">
-            <option value="index.html">Home</option>
-            <option value="screens/enomoto-menu/EnomotoMenu.html">Menu &amp; Carrello</option>
-            <option value="screens/enomoto-checkout/EnomotoCheckout.html">Checkout &amp; Slot</option>
-            <option value="screens/enomoto-prenota/EnomotoPrenota.html">Prenota Tavolo</option>
+            <option value="https://pac2305.github.io/enomoto/">Home</option>
+            <option value="https://pac2305.github.io/enomoto/screens/enomoto-menu/EnomotoMenu.html">Menu &amp; Carrello</option>
+            <option value="https://pac2305.github.io/enomoto/screens/enomoto-checkout/EnomotoCheckout.html">Checkout &amp; Slot</option>
+            <option value="https://pac2305.github.io/enomoto/screens/enomoto-prenota/EnomotoPrenota.html">Prenota Tavolo</option>
           </select>
 
           <button type="button" class="icon-btn" id="customer-mobile-btn" aria-pressed="false" title="Anteprima smartphone 390px">
@@ -385,7 +393,7 @@
           <button type="button" class="icon-btn" id="customer-reload-btn" title="Ricarica vista cliente" aria-label="Ricarica vista cliente">
             ↻
           </button>
-          <a href="index.html" target="_blank" rel="noopener noreferrer" class="icon-btn" id="customer-open-link" title="Apri in nuova scheda" aria-label="Apri vista cliente in nuova scheda">
+          <a href="https://pac2305.github.io/enomoto/" target="_blank" rel="noopener noreferrer" class="icon-btn" id="customer-open-link" title="Apri in nuova scheda" aria-label="Apri vista cliente in nuova scheda">
             ↗
           </a>
         </div>
@@ -395,7 +403,7 @@
         <div class="frame-shell">
           <iframe
             id="customer-frame"
-            src="index.html"
+            src="https://pac2305.github.io/enomoto/"
             title="Vista Cliente Enomoto"
           ></iframe>
         </div>
@@ -412,14 +420,14 @@
       <div class="pane-header">
         <div class="pane-identity">
           <span class="role-badge role-badge--owner">Titolare</span>
-          <span class="pane-path" id="owner-path">screens/enomoto-admin/EnomotoAdmin.html</span>
+          <a class="pane-path" id="owner-path" href="https://pac2305.github.io/enomoto/screens/enomoto-admin/EnomotoAdmin.html" target="_blank" rel="noopener noreferrer">https://pac2305.github.io/enomoto/screens/enomoto-admin/EnomotoAdmin.html</a>
         </div>
 
         <div class="pane-tools">
           <label class="sr-only" for="owner-page-select">Vista titolare</label>
           <select id="owner-page-select" class="pane-select">
-            <option value="screens/enomoto-admin/EnomotoAdmin.html">Admin Mobile</option>
-            <option value="screens/enomoto-admin-tablet/EnomotoAdminTablet.html">Admin Tablet (banco)</option>
+            <option value="https://pac2305.github.io/enomoto/screens/enomoto-admin/EnomotoAdmin.html">Admin Mobile</option>
+            <option value="https://pac2305.github.io/enomoto/screens/enomoto-admin-tablet/EnomotoAdminTablet.html">Admin Tablet (banco)</option>
           </select>
 
           <button type="button" class="icon-btn" id="owner-mobile-btn" aria-pressed="true" title="Anteprima smartphone 390px">
@@ -428,7 +436,7 @@
           <button type="button" class="icon-btn" id="owner-reload-btn" title="Ricarica vista titolare" aria-label="Ricarica vista titolare">
             ↻
           </button>
-          <a href="screens/enomoto-admin/EnomotoAdmin.html" target="_blank" rel="noopener noreferrer" class="icon-btn" id="owner-open-link" title="Apri in nuova scheda" aria-label="Apri vista titolare in nuova scheda">
+          <a href="https://pac2305.github.io/enomoto/screens/enomoto-admin/EnomotoAdmin.html" target="_blank" rel="noopener noreferrer" class="icon-btn" id="owner-open-link" title="Apri in nuova scheda" aria-label="Apri vista titolare in nuova scheda">
             ↗
           </a>
         </div>
@@ -438,7 +446,7 @@
         <div class="frame-shell">
           <iframe
             id="owner-frame"
-            src="screens/enomoto-admin/EnomotoAdmin.html"
+            src="https://pac2305.github.io/enomoto/screens/enomoto-admin/EnomotoAdmin.html"
             title="Vista Titolare Enomoto"
           ></iframe>
         </div>
@@ -504,12 +512,14 @@
       function loadCustomer(url) {
         customerFrame.src = url;
         customerPath.textContent = url;
+        customerPath.href = url;
         customerOpen.href = url;
       }
 
       function loadOwner(url) {
         ownerFrame.src = url;
         ownerPath.textContent = url;
+        ownerPath.href = url;
         ownerOpen.href = url;
 
         const isTablet = url.includes("AdminTablet");
@@ -529,23 +539,23 @@
         ownerFrame.src = ownerFrame.src;
       });
 
-      // Keep path label in sync when navigating inside the customer iframe
+      // Keep URL label in sync when navigating inside the customer iframe (same-origin only)
       customerFrame.addEventListener("load", () => {
         try {
-          const href = customerFrame.contentWindow.location.pathname;
-          const rel = href.replace(/^\/+/, "");
-          if (rel) {
-            customerPath.textContent = rel;
-            customerOpen.href = customerFrame.contentWindow.location.href;
+          const href = customerFrame.contentWindow.location.href;
+          if (href && href.startsWith("https://pac2305.github.io/enomoto/")) {
+            customerPath.textContent = href;
+            customerPath.href = href;
+            customerOpen.href = href;
             for (const opt of customerSelect.options) {
-              if (rel.endsWith(opt.value)) {
+              if (href === opt.value || href.startsWith(opt.value + "#")) {
                 customerSelect.value = opt.value;
                 break;
               }
             }
           }
         } catch (_) {
-          // Cross-origin or sandbox restriction fallback: keep selected path
+          // Cross-origin restriction when opened locally: keep selected URL
         }
       });
     })();
