@@ -59,6 +59,16 @@
           <a href="EnomotoMenu.html" class="table-banner-switch">Passa ad asporto</a>
         </div>
 
+        <div class="order-mode-bar" id="order-mode-bar" aria-label="Ordina al tavolo">
+          <span class="order-mode-label">Già seduto? Ordina al tavolo:</span>
+          <div class="order-mode-tables">
+            <a href="?tavolo=1" class="table-pick-link">Tavolo 1</a>
+            <a href="?tavolo=2" class="table-pick-link">Tavolo 2</a>
+            <a href="?tavolo=3" class="table-pick-link">Tavolo 3</a>
+            <a href="?tavolo=4" class="table-pick-link">Tavolo 4</a>
+          </div>
+        </div>
+
         <div class="section-header">
           <span class="section-eyebrow" id="menu-eyebrow">Asporto espresso</span>
           <h1 class="section-title" id="menu-heading">Menu del giorno</h1>
@@ -365,6 +375,7 @@
         document.title = "Tavolo " + tableNumber + " — Ordina | Enomoto Gastronomia Giapponese";
 
         const banner = document.getElementById("table-banner");
+        const modeBar = document.getElementById("order-mode-bar");
         const bannerPill = document.getElementById("table-banner-pill");
         const tableBlock = document.getElementById("table-block");
         const slotBlock = document.getElementById("slot-block");
@@ -386,6 +397,7 @@
         const stickyCta = document.getElementById("sticky-cta");
 
         if (banner) banner.hidden = false;
+        if (modeBar) modeBar.hidden = true;
         if (bannerPill) bannerPill.textContent = "Tavolo " + tableNumber;
         if (slotBlock) slotBlock.hidden = true;
         if (tableBlock) tableBlock.hidden = false;
