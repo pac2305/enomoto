@@ -29,10 +29,13 @@
             Sospendi ordini online
           </button>
 
-          <div class="admin-actions-row">
+          <div class="admin-actions-row admin-actions-row--split">
             <button type="button" class="btn btn-secondary" id="toggle-counter-btn">
               + Nuovo ordine al banco (2 tap)
             </button>
+            <a href="../enomoto-qr/EnomotoQr.html" class="btn btn-secondary">
+              Stampa QR Tavoli (4)
+            </a>
           </div>
         </div>
 
@@ -65,6 +68,13 @@
           </div>
 
           <div id="queue-container">
+            <div class="slot-queue-group" id="table-orders-group" data-slot="tavoli" hidden>
+              <div class="slot-queue-header">
+                <span class="slot-queue-time">Ordini ai tavoli (QR)</span>
+                <span class="slot-queue-cap" id="table-orders-count">0 ordini</span>
+              </div>
+            </div>
+
             <div class="slot-queue-group" data-slot="13:00">
               <div class="slot-queue-header">
                 <span class="slot-queue-time">13:00</span>
@@ -234,6 +244,53 @@
           if (valEl) valEl.textContent = String(slotMax[slot]);
           if (labelEl) labelEl.textContent = (slotUsed[slot] || 0) + " / " + slotMax[slot] + " ordini";
         });
+      });
+
+      function renderTableOrders() {
+        const group = document.getElementById("table-orders-group");
+        const countEl = document.getElementById("table-orders-count");
+        if (!group || !countEl) return;
+        let orders = [];
+        try {
+          orders = JSON.parse(localStorage.getItem("enomoto_table_orders") || "[]");
+        } catch (_) {
+          return;
+        }
+        if (!Array.isArray(orders) || orders.length === 0) return;
+
+        group.hidden = false;
+        countEl.textContent = orders.length === 1 ? "1 ordine" : orders.length + " ordini";
+        group.querySelectorAll(".order-ticket").forEach((el) => el.remove());
+
+        orders.forEach((order) => {
+          const ticket = document.createElement("article");
+          ticket.className = "order-ticket";
+          ticket.innerHTML =
+            '<div class="order-ticket-top">' +
+            '<span class="order-ticket-id"></span>' +
+            '<span class="channel-badge is-table"></span>' +
+            '</div>' +
+            '<p class="order-ticket-items"></p>' +
+            (order.notes ? '<span class="order-ticket-note"></span>' : '') +
+            '<div class="order-ticket-footer">' +
+            '<span class="checkout-hint"></span>' +
+            '<button type="button" class="status-tap-btn" data-status="Nuovo">Nuovo</button>' +
+            '</div>';
+          ticket.querySelector(".order-ticket-id").textContent = "#" + order.id + " · " + order.customer;
+          ticket.querySelector(".channel-badge").textContent = "Tavolo " + order.table + " · " + order.payment;
+          ticket.querySelector(".order-ticket-items").textContent = order.items;
+          if (order.notes) {
+            ticket.querySelector(".order-ticket-note").textContent = "Nota: " + order.notes;
+          }
+          ticket.querySelector(".checkout-hint").textContent = order.total + " · " + (order.createdAt || "");
+          bindStatusButton(ticket.querySelector(".status-tap-btn"));
+          group.appendChild(ticket);
+        });
+      }
+
+      renderTableOrders();
+      window.addEventListener("storage", (e) => {
+        if (e.key === "enomoto_table_orders") renderTableOrders();
       });
     })();
   </script>

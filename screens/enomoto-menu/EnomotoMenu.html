@@ -51,10 +51,18 @@
   <main>
     <section class="section" id="menu" aria-labelledby="menu-heading">
       <div class="container">
+        <div class="table-banner" id="table-banner" hidden role="status" aria-live="polite">
+          <div class="table-banner-main">
+            <span class="table-banner-pill" id="table-banner-pill">Tavolo 1</span>
+            <p class="table-banner-copy">Ordina dal telefono: prepariamo espresso e serviamo direttamente al tavolo.</p>
+          </div>
+          <a href="EnomotoMenu.html" class="table-banner-switch">Passa ad asporto</a>
+        </div>
+
         <div class="section-header">
-          <span class="section-eyebrow">Asporto espresso</span>
+          <span class="section-eyebrow" id="menu-eyebrow">Asporto espresso</span>
           <h1 class="section-title" id="menu-heading">Menu del giorno</h1>
-          <p class="section-lead">Piatti preparati al momento. Seleziona le quantità e blocca il tuo orario di ritiro.</p>
+          <p class="section-lead" id="menu-lead">Piatti preparati al momento. Seleziona le quantità e blocca il tuo orario di ritiro.</p>
         </div>
 
         <div class="filter-bar" role="tablist" aria-label="Filtra per categoria">
@@ -197,13 +205,13 @@
     <section class="section" id="ordina" aria-labelledby="checkout-heading">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Ritiro senza attese</span>
+          <span class="section-eyebrow" id="checkout-eyebrow">Ritiro senza attese</span>
           <h2 class="section-title" id="checkout-heading">Completa l'ordine</h2>
-          <p class="section-lead">Corso Laghi, 14 · Avigliana. Prepara subito il ritiro in 30 secondi.</p>
+          <p class="section-lead" id="checkout-lead">Corso Laghi, 14 · Avigliana. Prepara subito il ritiro in 30 secondi.</p>
         </div>
 
         <form class="checkout-card" id="checkout-form" novalidate>
-          <div class="checkout-block">
+          <div class="checkout-block" id="slot-block">
             <div class="checkout-label-row">
               <h3 class="checkout-heading">1. Fascia oraria di ritiro *</h3>
               <span class="checkout-hint">Lead time min. 45 min</span>
@@ -245,14 +253,25 @@
             </div>
           </div>
 
+          <div class="checkout-block" id="table-block" hidden>
+            <div class="checkout-label-row">
+              <h3 class="checkout-heading">1. Tavolo selezionato (QR)</h3>
+              <span class="checkout-hint">Servizio espresso</span>
+            </div>
+            <div class="table-service-box">
+              <span class="table-service-title" id="table-service-title">Tavolo 1</span>
+              <span class="table-service-meta">Ordine inviato direttamente in cucina</span>
+            </div>
+          </div>
+
           <div class="checkout-block">
-            <h3 class="checkout-heading">2. I tuoi dati per il ritiro</h3>
+            <h3 class="checkout-heading" id="customer-heading">2. I tuoi dati per il ritiro</h3>
             <div class="form-grid">
               <div class="field">
-                <label for="customer-name">Nome e Cognome *</label>
+                <label for="customer-name" id="label-customer-name">Nome e Cognome *</label>
                 <input type="text" id="customer-name" name="name" placeholder="Es. Marco Rossi" required autocomplete="name">
               </div>
-              <div class="field">
+              <div class="field" id="field-customer-phone">
                 <label for="customer-phone">Telefono *</label>
                 <input type="tel" id="customer-phone" name="phone" placeholder="Es. 333 1234567" required autocomplete="tel">
               </div>
@@ -264,7 +283,7 @@
           </div>
 
           <div class="checkout-block">
-            <h3 class="checkout-heading">3. Pagamento immediato</h3>
+            <h3 class="checkout-heading" id="payment-heading">3. Pagamento immediato</h3>
             <div class="payment-options" role="radiogroup" aria-label="Metodo di pagamento">
               <label class="payment-option is-selected">
                 <input type="radio" name="payment_method" value="stripe" checked>
@@ -273,6 +292,10 @@
               <label class="payment-option">
                 <input type="radio" name="payment_method" value="satispay">
                 <span>Satispay</span>
+              </label>
+              <label class="payment-option" id="payment-cassa-option" hidden>
+                <input type="radio" name="payment_method" value="cassa">
+                <span>Paga alla cassa</span>
               </label>
             </div>
           </div>
@@ -283,14 +306,14 @@
               <span id="summary-items-count">2 piatti</span>
             </div>
             <div class="summary-row">
-              <span>Ritiro previsto</span>
+              <span id="summary-service-label">Ritiro previsto</span>
               <span id="summary-slot">Oggi · 13:00</span>
             </div>
             <div class="summary-total">
               <span>Totale</span>
               <span id="summary-total">€ 21,50</span>
             </div>
-            <span class="checkout-hint">L'ordine viene confermato automaticamente al buon esito del pagamento (webhook).</span>
+            <span class="checkout-hint" id="checkout-payment-hint">L'ordine viene confermato automaticamente al buon esito del pagamento (webhook).</span>
           </div>
 
           <div class="checkout-feedback" id="checkout-feedback" role="status" aria-live="polite"></div>
@@ -315,6 +338,11 @@
 
   <script>
     (function () {
+      const params = new URLSearchParams(window.location.search);
+      const rawTable = (params.get("tavolo") || "").trim();
+      const tableNumber = /^[1-9]\d{0,2}$/.test(rawTable) ? rawTable : "";
+      const isTableMode = Boolean(tableNumber);
+
       const state = {
         quantities: {
           onigiri: 1,
@@ -331,6 +359,53 @@
       const filterButtons = Array.from(document.querySelectorAll(".filter-chip"));
       const slotButtons = Array.from(document.querySelectorAll(".slot-btn"));
       const paymentLabels = Array.from(document.querySelectorAll(".payment-option"));
+
+      function applyTableMode() {
+        if (!isTableMode) return;
+        document.title = "Tavolo " + tableNumber + " — Ordina | Enomoto Gastronomia Giapponese";
+
+        const banner = document.getElementById("table-banner");
+        const bannerPill = document.getElementById("table-banner-pill");
+        const tableBlock = document.getElementById("table-block");
+        const slotBlock = document.getElementById("slot-block");
+        const tableServiceTitle = document.getElementById("table-service-title");
+        const menuEyebrow = document.getElementById("menu-eyebrow");
+        const menuLead = document.getElementById("menu-lead");
+        const checkoutEyebrow = document.getElementById("checkout-eyebrow");
+        const checkoutHeading = document.getElementById("checkout-heading");
+        const checkoutLead = document.getElementById("checkout-lead");
+        const customerHeading = document.getElementById("customer-heading");
+        const labelName = document.getElementById("label-customer-name");
+        const inputName = document.getElementById("customer-name");
+        const fieldPhone = document.getElementById("field-customer-phone");
+        const inputPhone = document.getElementById("customer-phone");
+        const paymentHeading = document.getElementById("payment-heading");
+        const paymentCassa = document.getElementById("payment-cassa-option");
+        const serviceLabel = document.getElementById("summary-service-label");
+        const paymentHint = document.getElementById("checkout-payment-hint");
+        const stickyCta = document.getElementById("sticky-cta");
+
+        if (banner) banner.hidden = false;
+        if (bannerPill) bannerPill.textContent = "Tavolo " + tableNumber;
+        if (slotBlock) slotBlock.hidden = true;
+        if (tableBlock) tableBlock.hidden = false;
+        if (tableServiceTitle) tableServiceTitle.textContent = "Tavolo " + tableNumber + " · Sala interna";
+        if (menuEyebrow) menuEyebrow.textContent = "Servizio al tavolo · QR";
+        if (menuLead) menuLead.textContent = "Piatti preparati al momento. Scegli e invia l'ordine direttamente in cucina.";
+        if (checkoutEyebrow) checkoutEyebrow.textContent = "Ordine dal Tavolo " + tableNumber;
+        if (checkoutHeading) checkoutHeading.textContent = "Invia ordine al tavolo";
+        if (checkoutLead) checkoutLead.textContent = "Nessuna attesa: ti portiamo i piatti pronti al Tavolo " + tableNumber + ".";
+        if (customerHeading) customerHeading.textContent = "2. Note per il tavolo";
+        if (labelName) labelName.textContent = "Nome (opzionale)";
+        if (inputName) inputName.required = false;
+        if (fieldPhone) fieldPhone.hidden = true;
+        if (inputPhone) inputPhone.required = false;
+        if (paymentHeading) paymentHeading.textContent = "3. Pagamento";
+        if (paymentCassa) paymentCassa.hidden = false;
+        if (serviceLabel) serviceLabel.textContent = "Servizio";
+        if (paymentHint) paymentHint.textContent = "Puoi pagare subito online oppure direttamente alla cassa al termine del pasto.";
+        if (stickyCta) stickyCta.textContent = "Invia al tavolo";
+      }
 
       function formatEuro(val) {
         return "€ " + val.toFixed(2).replace(".", ",");
@@ -363,11 +438,23 @@
 
         if (headerBadge) headerBadge.textContent = String(totalQty);
         if (summaryCount) summaryCount.textContent = itemLabel;
-        if (summarySlot) summarySlot.textContent = state.selectedSlot ? "Oggi · " + state.selectedSlot : "Da selezionare";
+        if (summarySlot) {
+          summarySlot.textContent = isTableMode
+            ? "Tavolo " + tableNumber
+            : (state.selectedSlot ? "Oggi · " + state.selectedSlot : "Da selezionare");
+        }
         if (summaryTotal) summaryTotal.textContent = formattedTotal;
-        if (submitBtn) submitBtn.textContent = "Paga e conferma ordine · " + formattedTotal;
+        if (submitBtn) {
+          submitBtn.textContent = isTableMode
+            ? "Invia ordine Tavolo " + tableNumber + " · " + formattedTotal
+            : "Paga e conferma ordine · " + formattedTotal;
+        }
         if (stickyTotal) stickyTotal.textContent = formattedTotal;
-        if (stickyMeta) stickyMeta.textContent = itemLabel + " · Ritiro " + (state.selectedSlot || "—");
+        if (stickyMeta) {
+          stickyMeta.textContent = isTableMode
+            ? itemLabel + " · Tavolo " + tableNumber
+            : itemLabel + " · Ritiro " + (state.selectedSlot || "—");
+        }
       }
 
       cards.forEach((card) => {
@@ -425,11 +512,51 @@
           const totalQty = Object.values(state.quantities).reduce((a, b) => a + b, 0);
           const name = document.getElementById("customer-name").value.trim();
           const phone = document.getElementById("customer-phone").value.trim();
+          const notes = document.getElementById("customer-notes").value.trim();
           const method = form.querySelector('input[name="payment_method"]:checked')?.value || "stripe";
 
           if (totalQty === 0) {
             feedback.className = "checkout-feedback is-visible is-error";
-            feedback.textContent = "Aggiungi almeno un piatto al carrello prima di procedere al pagamento.";
+            feedback.textContent = "Aggiungi almeno un piatto al carrello prima di inviare l'ordine.";
+            return;
+          }
+
+          if (isTableMode) {
+            const itemsList = [];
+            let totalAmount = 0;
+            cards.forEach((card) => {
+              const id = card.dataset.id;
+              const qty = state.quantities[id] || 0;
+              if (qty > 0) {
+                itemsList.push(qty + "× " + (card.dataset.name || id));
+                totalAmount += qty * parseFloat(card.dataset.price || "0");
+              }
+            });
+
+            const payLabel = method === "satispay" ? "Satispay" : (method === "cassa" ? "Alla cassa" : "Carta / Stripe");
+
+            try {
+              const existing = JSON.parse(localStorage.getItem("enomoto_table_orders") || "[]");
+              existing.unshift({
+                id: "T" + String(Date.now()).slice(-3),
+                table: tableNumber,
+                customer: name || ("Tavolo " + tableNumber),
+                items: itemsList.join(", "),
+                notes: notes,
+                total: formatEuro(totalAmount),
+                payment: payLabel,
+                createdAt: new Date().toLocaleTimeString("it-IT", { hour: "2-digit", minute: "2-digit" })
+              });
+              localStorage.setItem("enomoto_table_orders", JSON.stringify(existing.slice(0, 20)));
+            } catch (_) {
+              // Storage unavailable in restricted contexts
+            }
+
+            feedback.className = "checkout-feedback is-visible is-success";
+            feedback.textContent =
+              "Ordine inviato al Tavolo " + tableNumber +
+              " (" + itemsList.join(", ") + " · " + formatEuro(totalAmount) +
+              ", pagamento: " + payLabel + ").";
             return;
           }
 
@@ -451,6 +578,7 @@
         });
       }
 
+      applyTableMode();
       updateSummary();
     })();
   </script>
