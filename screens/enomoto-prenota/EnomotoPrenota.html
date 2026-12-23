@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prenota Tavolo &amp; Orari — Enomoto Gastronomia Giapponese</title>
+  <meta name="description" content="Prenota un tavolo da Enomoto Gastronomia Giapponese in Corso Laghi 14, Avigliana (TO). Conferma immediata fino a 4 persone.">
+  <link rel="stylesheet" href="../../styles/base.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="../enomoto-home/EnomotoHome.html" class="brand" aria-label="Enomoto Gastronomia Giapponese">
+          <span class="brand-seal" aria-hidden="true">榎</span>
+          <span class="brand-text">
+            <span class="brand-name">Enomoto</span>
+            <span class="brand-sub">Gastronomia Giapponese</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="Navigazione principale">
+          <a href="../enomoto-menu/EnomotoMenu.html">Menu</a>
+          <a href="../enomoto-checkout/EnomotoCheckout.html">Ordina Asporto</a>
+          <a href="#prenota">Prenota Tavolo</a>
+          <a href="#orari">Orari</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="../enomoto-menu/EnomotoMenu.html" class="btn btn-primary btn-sm">Ordina Online</a>
+        </div>
+      </div>
+
+      <nav class="mobile-subnav" aria-label="Navigazione rapida">
+        <a href="../enomoto-menu/EnomotoMenu.html">Menu</a>
+        <a href="../enomoto-checkout/EnomotoCheckout.html">Ordina Asporto</a>
+        <a href="#prenota">Prenota Tavolo</a>
+        <a href="#orari">Orari</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="prenota" aria-labelledby="booking-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Pochi posti al banco</span>
+          <h1 class="section-title" id="booking-heading">Prenota un tavolo</h1>
+          <p class="section-lead">Conferma immediata fino a 4 persone. Per tavoli da 5 o più persone verifichiamo la disponibilità al banco.</p>
+        </div>
+
+        <form class="checkout-card" id="booking-form" novalidate>
+          <div class="checkout-block">
+            <h2 class="checkout-heading">1. Numero di persone</h2>
+            <div class="party-grid" role="radiogroup" aria-label="Numero persone">
+              <button type="button" class="party-btn" data-guests="1">1 persona</button>
+              <button type="button" class="party-btn is-selected" data-guests="2">2 persone</button>
+              <button type="button" class="party-btn" data-guests="3">3 persone</button>
+              <button type="button" class="party-btn" data-guests="4">4 persone</button>
+              <button type="button" class="party-btn" data-guests="5">5 persone</button>
+              <button type="button" class="party-btn" data-guests="6">6+ persone</button>
+            </div>
+            <div class="notice-box" id="party-notice">
+              Conferma automatica immediata per tavoli fino a 4 persone.
+            </div>
+          </div>
+
+          <div class="checkout-block">
+            <h2 class="checkout-heading">2. Data, ora e contatti</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="booking-date">Data *</label>
+                <input type="date" id="booking-date" name="date" required>
+              </div>
+              <div class="field">
+                <label for="booking-time">Ora *</label>
+                <input type="time" id="booking-time" name="time" value="19:30" required>
+              </div>
+              <div class="field">
+                <label for="booking-name">Nome e Cognome *</label>
+                <input type="text" id="booking-name" name="name" placeholder="Es. Giulia Bianchi" required>
+              </div>
+              <div class="field">
+                <label for="booking-phone">Telefono *</label>
+                <input type="tel" id="booking-phone" name="phone" placeholder="Es. 333 9876543" required>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-feedback" id="booking-feedback" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary" id="booking-submit-btn">
+            Conferma prenotazione
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" id="orari" aria-labelledby="hours-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Avigliana (TO)</span>
+          <h2 class="section-title" id="hours-heading">Orari e dove siamo</h2>
+          <p class="section-lead">Corso Laghi, 14 · 10051 Avigliana (TO), a pochi passi dalla stazione.</p>
+        </div>
+
+        <div class="checkout-card">
+          <ul class="hours-list">
+            <li class="hours-row">
+              <span class="hours-day">Lunedì</span>
+              <span class="hours-time">12:00–14:15 · 18:30–20:30</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Martedì</span>
+              <span class="hours-time">12:00–14:00 · 18:30–20:30</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Mercoledì – Giovedì</span>
+              <span class="hours-time">12:00–14:15 · 18:30–20:30</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Venerdì – Sabato</span>
+              <span class="hours-time">12:00–14:15 · 18:30–21:00</span>
+            </li>
+            <li class="hours-row">
+              <span class="hours-day">Domenica</span>
+              <span class="hours-time">Chiuso</span>
+            </li>
+          </ul>
+
+          <a
+            href="https://maps.google.com/?q=Enomoto+Gastronomia+Giapponese+Corso+Laghi+14+Avigliana"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-secondary"
+          >
+            Apri in Google Maps
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      let guests = 2;
+      const partyBtns = Array.from(document.querySelectorAll(".party-btn"));
+      const notice = document.getElementById("party-notice");
+      const submitBtn = document.getElementById("booking-submit-btn");
+      const dateInput = document.getElementById("booking-date");
+      const form = document.getElementById("booking-form");
+      const feedback = document.getElementById("booking-feedback");
+
+      if (dateInput && !dateInput.value) {
+        dateInput.value = new Date().toISOString().split("T")[0];
+      }
+
+      partyBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          partyBtns.forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          guests = parseInt(btn.dataset.guests, 10);
+
+          if (guests >= 5) {
+            notice.className = "notice-box is-manual";
+            notice.textContent = "Per 5 o più persone è richiesta conferma manuale del titolare.";
+            submitBtn.textContent = "Invia richiesta di prenotazione";
+          } else {
+            notice.className = "notice-box";
+            notice.textContent = "Conferma automatica immediata per tavoli fino a 4 persone.";
+            submitBtn.textContent = "Conferma prenotazione";
+          }
+        });
+      });
+
+      if (form && feedback) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const date = dateInput.value;
+          const time = document.getElementById("booking-time").value;
+          const name = document.getElementById("booking-name").value.trim();
+          const phone = document.getElementById("booking-phone").value.trim();
+
+          if (!date || !time || !name || !phone) {
+            feedback.className = "checkout-feedback is-visible is-error";
+            feedback.textContent = "Compila tutti i campi obbligatori per inviare la prenotazione.";
+            return;
+          }
+
+          feedback.className = "checkout-feedback is-visible is-success";
+          if (guests >= 5) {
+            feedback.textContent = "Richiesta ricevuta per " + guests + " persone (" + date + " ore " + time + "). Ti confermeremo al più presto al " + phone + ".";
+          } else {
+            feedback.textContent = "Tavolo confermato per " + guests + " persone il " + date + " alle " + time + " a nome " + name + ".";
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

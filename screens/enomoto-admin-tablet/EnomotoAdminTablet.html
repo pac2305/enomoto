@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pannello Titolare Tablet (/admin) — Enomoto Gastronomia Giapponese</title>
+  <meta name="description" content="Coda ordini unificata, ordini al banco in 2 tap e gestione capienza slot per Enomoto.">
+  <link rel="stylesheet" href="../../styles/base.css">
+</head>
+<body>
+  <header class="admin-header-bar">
+    <div class="container" style="display:flex;align-items:center;justify-content:space-between;gap:0.75rem;">
+      <a href="../../index.html" class="brand" aria-label="Torna alla landing Enomoto">
+        <span class="brand-seal" aria-hidden="true">榎</span>
+        <span class="brand-text">
+          <span class="brand-name">Enomoto Admin</span>
+          <span class="brand-sub">Postazione banco · Coda unificata</span>
+        </span>
+      </a>
+      <span class="status-pill is-open" id="admin-online-state">Online attivi</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" aria-label="Controlli rapidi titolare">
+      <div class="container">
+        <div class="admin-top-grid">
+          <button type="button" class="emergency-btn" id="emergency-toggle">
+            Sospendi ordini online
+          </button>
+
+          <div class="admin-actions-row">
+            <button type="button" class="btn btn-secondary" id="toggle-counter-btn">
+              + Nuovo ordine al banco (2 tap)
+            </button>
+          </div>
+        </div>
+
+        <form class="counter-quick-panel" id="counter-form">
+          <div class="checkout-label-row">
+            <h2 class="checkout-heading">Inserimento rapido al banco</h2>
+            <span class="checkout-hint">Scala la capienza dello slot</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="counter-slot">Fascia oraria</label>
+              <input type="text" id="counter-slot" value="13:00" readonly>
+            </div>
+            <div class="field">
+              <label for="counter-summary">Piatti / Importo</label>
+              <input type="text" id="counter-summary" placeholder="Es. 2× Onigiri + Ramen" value="1× Bento Box Enomoto" required>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-sm">Aggiungi in coda ora</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:0;" aria-label="Area operativa banco">
+      <div class="container admin-main-grid">
+        <div>
+          <div class="section-header">
+            <span class="section-eyebrow">Ordine cronologico</span>
+            <h1 class="section-title" id="queue-heading">Coda ordini per slot</h1>
+          </div>
+
+          <div id="queue-container">
+            <div class="slot-queue-group" data-slot="13:00">
+              <div class="slot-queue-header">
+                <span class="slot-queue-time">13:00</span>
+                <span class="slot-queue-cap" data-cap-label="13:00">3 / 4 ordini</span>
+              </div>
+
+              <article class="order-ticket">
+                <div class="order-ticket-top">
+                  <span class="order-ticket-id">#104 · Marco Rossi</span>
+                  <span class="channel-badge is-online">Online · Pagato</span>
+                </div>
+                <p class="order-ticket-items">1× Onigiri Salmone, 1× Bento Box Enomoto</p>
+                <span class="order-ticket-note">Nota: Senza wasabi</span>
+                <div class="order-ticket-footer">
+                  <span class="checkout-hint">€ 21,50</span>
+                  <button type="button" class="status-tap-btn" data-status="In preparazione">In preparazione</button>
+                </div>
+              </article>
+
+              <article class="order-ticket">
+                <div class="order-ticket-top">
+                  <span class="order-ticket-id">#105 · Banco</span>
+                  <span class="channel-badge is-counter">Al banco</span>
+                </div>
+                <p class="order-ticket-items">1× Shoyu Ramen Espresso, 1× Edamame</p>
+                <div class="order-ticket-footer">
+                  <span class="checkout-hint">€ 18,00</span>
+                  <button type="button" class="status-tap-btn" data-status="Nuovo">Nuovo</button>
+                </div>
+              </article>
+            </div>
+
+            <div class="slot-queue-group" data-slot="13:30">
+              <div class="slot-queue-header">
+                <span class="slot-queue-time">13:30</span>
+                <span class="slot-queue-cap" data-cap-label="13:30">1 / 4 ordini</span>
+              </div>
+
+              <article class="order-ticket">
+                <div class="order-ticket-top">
+                  <span class="order-ticket-id">#106 · Elena Conti</span>
+                  <span class="channel-badge is-online">Online · Satispay</span>
+                </div>
+                <p class="order-ticket-items">2× Gyoza di Maiale, 1× Pollo Karaage</p>
+                <div class="order-ticket-footer">
+                  <span class="checkout-hint">€ 22,50</span>
+                  <button type="button" class="status-tap-btn" data-status="Nuovo">Nuovo</button>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+
+        <aside aria-labelledby="cap-heading">
+          <div class="section-header">
+            <span class="section-eyebrow">Controllo carico cucina</span>
+            <h2 class="section-title" id="cap-heading">Capienza slot (15 / 30 min)</h2>
+          </div>
+
+          <div class="checkout-card">
+            <div class="cap-row">
+              <span><strong>13:00</strong> · 30 min</span>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn cap-dec" data-slot="13:00" aria-label="Riduci capienza 13:00">−</button>
+                <span class="qty-value" data-cap-val="13:00">4</span>
+                <button type="button" class="qty-btn cap-inc" data-slot="13:00" aria-label="Aumenta capienza 13:00">+</button>
+              </div>
+            </div>
+            <div class="cap-row">
+              <span><strong>13:30</strong> · 30 min</span>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn cap-dec" data-slot="13:30" aria-label="Riduci capienza 13:30">−</button>
+                <span class="qty-value" data-cap-val="13:30">4</span>
+                <button type="button" class="qty-btn cap-inc" data-slot="13:30" aria-label="Aumenta capienza 13:30">+</button>
+              </div>
+            </div>
+            <div class="cap-row">
+              <span><strong>19:00</strong> · 15 min</span>
+              <div class="qty-stepper">
+                <button type="button" class="qty-btn cap-dec" data-slot="19:00" aria-label="Riduci capienza 19:00">−</button>
+                <span class="qty-value" data-cap-val="19:00">3</span>
+                <button type="button" class="qty-btn cap-inc" data-slot="19:00" aria-label="Aumenta capienza 19:00">+</button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STATUS_FLOW = ["Nuovo", "In preparazione", "Pronto", "Ritirato"];
+      let onlinePaused = false;
+      let nextOrderNum = 107;
+      const slotUsed = { "13:00": 3, "13:30": 1, "19:00": 2 };
+      const slotMax = { "13:00": 4, "13:30": 4, "19:00": 3 };
+
+      const emergencyBtn = document.getElementById("emergency-toggle");
+      const onlineBadge = document.getElementById("admin-online-state");
+      const toggleCounterBtn = document.getElementById("toggle-counter-btn");
+      const counterForm = document.getElementById("counter-form");
+
+      function bindStatusButton(btn) {
+        btn.addEventListener("click", () => {
+          const idx = STATUS_FLOW.indexOf(btn.dataset.status);
+          const next = STATUS_FLOW[(idx + 1) % STATUS_FLOW.length];
+          btn.dataset.status = next;
+          btn.textContent = next;
+        });
+      }
+
+      document.querySelectorAll(".status-tap-btn").forEach(bindStatusButton);
+
+      if (emergencyBtn && onlineBadge) {
+        emergencyBtn.addEventListener("click", () => {
+          onlinePaused = !onlinePaused;
+          emergencyBtn.classList.toggle("is-paused", onlinePaused);
+          emergencyBtn.textContent = onlinePaused ? "Riattiva ordini online" : "Sospendi ordini online";
+          onlineBadge.className = onlinePaused ? "status-pill is-closed" : "status-pill is-open";
+          onlineBadge.textContent = onlinePaused ? "Online sospesi" : "Online attivi";
+        });
+      }
+
+      if (toggleCounterBtn && counterForm) {
+        toggleCounterBtn.addEventListener("click", () => {
+          counterForm.classList.toggle("is-open");
+        });
+
+        counterForm.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const summary = document.getElementById("counter-summary").value.trim();
+          if (!summary) return;
+          const group = document.querySelector('.slot-queue-group[data-slot="13:00"]');
+          if (!group) return;
+
+          const ticket = document.createElement("article");
+          ticket.className = "order-ticket";
+          ticket.innerHTML =
+            '<div class="order-ticket-top">' +
+            '<span class="order-ticket-id">#' + nextOrderNum++ + ' · Banco</span>' +
+            '<span class="channel-badge is-counter">Al banco</span>' +
+            '</div>' +
+            '<p class="order-ticket-items"></p>' +
+            '<div class="order-ticket-footer">' +
+            '<span class="checkout-hint">Inserito al banco</span>' +
+            '<button type="button" class="status-tap-btn" data-status="Nuovo">Nuovo</button>' +
+            '</div>';
+          ticket.querySelector(".order-ticket-items").textContent = summary;
+          bindStatusButton(ticket.querySelector(".status-tap-btn"));
+          group.appendChild(ticket);
+
+          slotUsed["13:00"] += 1;
+          const capLabel = document.querySelector('[data-cap-label="13:00"]');
+          if (capLabel) capLabel.textContent = slotUsed["13:00"] + " / " + slotMax["13:00"] + " ordini";
+          counterForm.classList.remove("is-open");
+        });
+      }
+
+      document.querySelectorAll(".cap-inc, .cap-dec").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const slot = btn.dataset.slot;
+          const delta = btn.classList.contains("cap-inc") ? 1 : -1;
+          slotMax[slot] = Math.max(1, (slotMax[slot] || 4) + delta);
+          const valEl = document.querySelector('[data-cap-val="' + slot + '"]');
+          const labelEl = document.querySelector('[data-cap-label="' + slot + '"]');
+          if (valEl) valEl.textContent = String(slotMax[slot]);
+          if (labelEl) labelEl.textContent = (slotUsed[slot] || 0) + " / " + slotMax[slot] + " ordini";
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

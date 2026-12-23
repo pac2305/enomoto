@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Menu Asporto & Carrello — Enomoto Gastronomia Giapponese</title>
+  <meta name="description" content="Scegli i piatti giapponesi espressi, seleziona la fascia oraria di ritiro e paga subito da Enomoto ad Avigliana.">
+  <link rel="stylesheet" href="../../styles/base.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="../enomoto-home/EnomotoHome.html" class="brand" aria-label="Enomoto Gastronomia Giapponese">
+          <span class="brand-seal" aria-hidden="true">榎</span>
+          <span class="brand-text">
+            <span class="brand-name">Enomoto</span>
+            <span class="brand-sub">Gastronomia Giapponese</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="Navigazione principale">
+          <a href="#menu">Menu</a>
+          <a href="#ordina">Ordina Asporto</a>
+          <a href="../enomoto-prenota/EnomotoPrenota.html#prenota">Prenota Tavolo</a>
+          <a href="../enomoto-prenota/EnomotoPrenota.html#orari">Orari</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#ordina" class="cart-btn" aria-label="Carrello">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="cart-badge" id="header-cart-count">2</span>
+          </a>
+          <a href="#ordina" class="btn btn-primary btn-sm">Ordina Online</a>
+        </div>
+      </div>
+
+      <nav class="mobile-subnav" aria-label="Navigazione rapida">
+        <a href="#menu">Menu</a>
+        <a href="#ordina">Ordina Asporto</a>
+        <a href="../enomoto-prenota/EnomotoPrenota.html#prenota">Prenota Tavolo</a>
+        <a href="../enomoto-prenota/EnomotoPrenota.html#orari">Orari</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Asporto espresso</span>
+          <h1 class="section-title" id="menu-heading">Menu del giorno</h1>
+          <p class="section-lead">Piatti preparati al momento. Seleziona le quantità e blocca il tuo orario di ritiro.</p>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Filtra per categoria">
+          <button type="button" class="filter-chip is-active" data-filter="all">Tutti</button>
+          <button type="button" class="filter-chip" data-filter="piatti">Piatti Unici</button>
+          <button type="button" class="filter-chip" data-filter="sfizi">Sfizi &amp; Gyoza</button>
+          <button type="button" class="filter-chip" data-filter="contorni">Contorni</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid">
+          <article class="dish-card" data-id="onigiri" data-category="sfizi" data-price="6.50" data-name="Onigiri Salmone & Sesamo">
+            <div class="dish-media">
+              <img src="../../images/onigiri.jpg" alt="Onigiri Salmone e Sesamo" loading="eager">
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <span class="dish-tag">2 pezzi · Riso &amp; Nori</span>
+                <h2 class="dish-title">Onigiri Salmone &amp; Sesamo</h2>
+                <p class="dish-desc">Riso giapponese tiepido, salmone grigliato, alga nori croccante.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="dish-price">€ 6,50</span>
+                <div class="qty-stepper" aria-label="Quantità Onigiri">
+                  <button type="button" class="qty-btn" data-action="dec" aria-label="Rimuovi Onigiri">−</button>
+                  <span class="qty-value" data-qty="1">1</span>
+                  <button type="button" class="qty-btn" data-action="inc" aria-label="Aggiungi Onigiri">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="bento" data-category="piatti" data-price="15.00" data-name="Bento Box Enomoto">
+            <div class="dish-media">
+              <img src="../../images/bento.jpg" alt="Bento Box Enomoto" loading="eager">
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <span class="dish-tag">Piatto completo</span>
+                <h2 class="dish-title">Bento Box Enomoto</h2>
+                <p class="dish-desc">Salmone teriyaki, tamagoyaki, riso bianco, verdure di stagione ed edamame.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="dish-price">€ 15,00</span>
+                <div class="qty-stepper" aria-label="Quantità Bento Box">
+                  <button type="button" class="qty-btn" data-action="dec" aria-label="Rimuovi Bento Box">−</button>
+                  <span class="qty-value" data-qty="1">1</span>
+                  <button type="button" class="qty-btn" data-action="inc" aria-label="Aggiungi Bento Box">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="gyoza" data-category="sfizi" data-price="7.00" data-name="Gyoza di Maiale (5 pz)">
+            <div class="dish-media">
+              <img src="../../images/gyoza.jpg" alt="Gyoza di Maiale piastrati" loading="lazy">
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <span class="dish-tag">5 pezzi · Piastrati</span>
+                <h2 class="dish-title">Gyoza di Maiale</h2>
+                <p class="dish-desc">Ravioli artigianali con ripieno di maiale, verza, zenzero e salsa ponzu.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="dish-price">€ 7,00</span>
+                <div class="qty-stepper" aria-label="Quantità Gyoza">
+                  <button type="button" class="qty-btn" data-action="dec" aria-label="Rimuovi Gyoza">−</button>
+                  <span class="qty-value" data-qty="0">0</span>
+                  <button type="button" class="qty-btn" data-action="inc" aria-label="Aggiungi Gyoza">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="ramen" data-category="piatti" data-price="13.50" data-name="Shoyu Ramen Espresso">
+            <div class="dish-media">
+              <img src="../../images/ramen.jpg" alt="Shoyu Ramen Espresso" loading="lazy">
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <span class="dish-tag">Brodo separato per asporto</span>
+                <h2 class="dish-title">Shoyu Ramen Espresso</h2>
+                <p class="dish-desc">Brodo chiaro di soia, chashu di maiale, uovo ajitama, cipollotto e nori.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="dish-price">€ 13,50</span>
+                <div class="qty-stepper" aria-label="Quantità Ramen">
+                  <button type="button" class="qty-btn" data-action="dec" aria-label="Rimuovi Ramen">−</button>
+                  <span class="qty-value" data-qty="0">0</span>
+                  <button type="button" class="qty-btn" data-action="inc" aria-label="Aggiungi Ramen">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="karaage" data-category="sfizi" data-price="8.50" data-name="Pollo Karaage">
+            <div class="dish-media">
+              <img src="../../images/karaage.jpg" alt="Pollo Karaage croccante" loading="lazy">
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <span class="dish-tag">Fritto al momento</span>
+                <h2 class="dish-title">Pollo Karaage</h2>
+                <p class="dish-desc">Bocconcini di sovracoscia marinati allo zenzero e salsa di soia, limone fresco.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="dish-price">€ 8,50</span>
+                <div class="qty-stepper" aria-label="Quantità Karaage">
+                  <button type="button" class="qty-btn" data-action="dec" aria-label="Rimuovi Karaage">−</button>
+                  <span class="qty-value" data-qty="0">0</span>
+                  <button type="button" class="qty-btn" data-action="inc" aria-label="Aggiungi Karaage">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="dish-card" data-id="edamame" data-category="contorni" data-price="4.50" data-name="Edamame al Sale Marino">
+            <div class="dish-media">
+              <img src="../../images/edamame.jpg" alt="Edamame al Sale Marino" loading="lazy">
+            </div>
+            <div class="dish-body">
+              <div class="dish-top">
+                <span class="dish-tag">Vegetariano</span>
+                <h2 class="dish-title">Edamame al Sale Marino</h2>
+                <p class="dish-desc">Baccelli di soia verdi cotti al vapore con fiocchi di sale marino.</p>
+              </div>
+              <div class="dish-footer">
+                <span class="dish-price">€ 4,50</span>
+                <div class="qty-stepper" aria-label="Quantità Edamame">
+                  <button type="button" class="qty-btn" data-action="dec" aria-label="Rimuovi Edamame">−</button>
+                  <span class="qty-value" data-qty="0">0</span>
+                  <button type="button" class="qty-btn" data-action="inc" aria-label="Aggiungi Edamame">+</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="ordina" aria-labelledby="checkout-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Ritiro senza attese</span>
+          <h2 class="section-title" id="checkout-heading">Completa l'ordine</h2>
+          <p class="section-lead">Corso Laghi, 14 · Avigliana. Prepara subito il ritiro in 30 secondi.</p>
+        </div>
+
+        <form class="checkout-card" id="checkout-form" novalidate>
+          <div class="checkout-block">
+            <div class="checkout-label-row">
+              <h3 class="checkout-heading">1. Fascia oraria di ritiro *</h3>
+              <span class="checkout-hint">Lead time min. 45 min</span>
+            </div>
+
+            <div class="slot-grid" id="slot-grid" role="radiogroup" aria-label="Fasce orarie di ritiro">
+              <button type="button" class="slot-btn" data-slot="12:30" disabled>
+                <span class="slot-time">12:30</span>
+                <span class="slot-cap">Esaurito</span>
+              </button>
+              <button type="button" class="slot-btn is-selected" data-slot="13:00">
+                <span class="slot-time">13:00</span>
+                <span class="slot-cap">2 posti liberi</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="13:30">
+                <span class="slot-time">13:30</span>
+                <span class="slot-cap">4 posti liberi</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="14:00">
+                <span class="slot-time">14:00</span>
+                <span class="slot-cap">3 posti liberi</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="18:30" disabled>
+                <span class="slot-time">18:30</span>
+                <span class="slot-cap">Esaurito</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="19:00">
+                <span class="slot-time">19:00</span>
+                <span class="slot-cap">1 posto libero</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="19:30">
+                <span class="slot-time">19:30</span>
+                <span class="slot-cap">3 posti liberi</span>
+              </button>
+              <button type="button" class="slot-btn" data-slot="20:00">
+                <span class="slot-time">20:00</span>
+                <span class="slot-cap">4 posti liberi</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="checkout-block">
+            <h3 class="checkout-heading">2. I tuoi dati per il ritiro</h3>
+            <div class="form-grid">
+              <div class="field">
+                <label for="customer-name">Nome e Cognome *</label>
+                <input type="text" id="customer-name" name="name" placeholder="Es. Marco Rossi" required autocomplete="name">
+              </div>
+              <div class="field">
+                <label for="customer-phone">Telefono *</label>
+                <input type="tel" id="customer-phone" name="phone" placeholder="Es. 333 1234567" required autocomplete="tel">
+              </div>
+              <div class="field field-full">
+                <label for="customer-notes">Note per la cucina</label>
+                <textarea id="customer-notes" name="notes" rows="2" placeholder="Es. Allergie, senza wasabi, senza bacchette"></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-block">
+            <h3 class="checkout-heading">3. Pagamento immediato</h3>
+            <div class="payment-options" role="radiogroup" aria-label="Metodo di pagamento">
+              <label class="payment-option is-selected">
+                <input type="radio" name="payment_method" value="stripe" checked>
+                <span>Carta / Apple Pay (Stripe)</span>
+              </label>
+              <label class="payment-option">
+                <input type="radio" name="payment_method" value="satispay">
+                <span>Satispay</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="order-summary">
+            <div class="summary-row">
+              <span>Piatti selezionati</span>
+              <span id="summary-items-count">2 piatti</span>
+            </div>
+            <div class="summary-row">
+              <span>Ritiro previsto</span>
+              <span id="summary-slot">Oggi · 13:00</span>
+            </div>
+            <div class="summary-total">
+              <span>Totale</span>
+              <span id="summary-total">€ 21,50</span>
+            </div>
+            <span class="checkout-hint">L'ordine viene confermato automaticamente al buon esito del pagamento (webhook).</span>
+          </div>
+
+          <div class="checkout-feedback" id="checkout-feedback" role="status" aria-live="polite"></div>
+
+          <button type="submit" class="btn btn-primary" id="submit-order-btn">
+            Paga e conferma ordine · € 21,50
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div class="sticky-cart-bar" role="region" aria-label="Riepilogo carrello">
+    <div class="container sticky-cart-inner">
+      <div class="sticky-cart-info">
+        <span class="sticky-cart-total" id="sticky-total">€ 21,50</span>
+        <span class="sticky-cart-meta" id="sticky-meta">2 piatti · Ritiro 13:00</span>
+      </div>
+      <a href="#ordina" class="btn btn-primary btn-sm" id="sticky-cta">Vai al ritiro</a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        quantities: {
+          onigiri: 1,
+          bento: 1,
+          gyoza: 0,
+          ramen: 0,
+          karaage: 0,
+          edamame: 0
+        },
+        selectedSlot: "13:00"
+      };
+
+      const cards = Array.from(document.querySelectorAll(".dish-card"));
+      const filterButtons = Array.from(document.querySelectorAll(".filter-chip"));
+      const slotButtons = Array.from(document.querySelectorAll(".slot-btn"));
+      const paymentLabels = Array.from(document.querySelectorAll(".payment-option"));
+
+      function formatEuro(val) {
+        return "€ " + val.toFixed(2).replace(".", ",");
+      }
+
+      function updateSummary() {
+        let totalQty = 0;
+        let totalAmount = 0;
+
+        cards.forEach((card) => {
+          const id = card.dataset.id;
+          const price = parseFloat(card.dataset.price || "0");
+          const qty = state.quantities[id] || 0;
+          totalQty += qty;
+          totalAmount += qty * price;
+          const qtyEl = card.querySelector(".qty-value");
+          if (qtyEl) qtyEl.textContent = String(qty);
+        });
+
+        const formattedTotal = formatEuro(totalAmount);
+        const itemLabel = totalQty === 1 ? "1 piatto" : totalQty + " piatti";
+
+        const headerBadge = document.getElementById("header-cart-count");
+        const summaryCount = document.getElementById("summary-items-count");
+        const summarySlot = document.getElementById("summary-slot");
+        const summaryTotal = document.getElementById("summary-total");
+        const submitBtn = document.getElementById("submit-order-btn");
+        const stickyTotal = document.getElementById("sticky-total");
+        const stickyMeta = document.getElementById("sticky-meta");
+
+        if (headerBadge) headerBadge.textContent = String(totalQty);
+        if (summaryCount) summaryCount.textContent = itemLabel;
+        if (summarySlot) summarySlot.textContent = state.selectedSlot ? "Oggi · " + state.selectedSlot : "Da selezionare";
+        if (summaryTotal) summaryTotal.textContent = formattedTotal;
+        if (submitBtn) submitBtn.textContent = "Paga e conferma ordine · " + formattedTotal;
+        if (stickyTotal) stickyTotal.textContent = formattedTotal;
+        if (stickyMeta) stickyMeta.textContent = itemLabel + " · Ritiro " + (state.selectedSlot || "—");
+      }
+
+      cards.forEach((card) => {
+        const id = card.dataset.id;
+        card.querySelectorAll(".qty-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const current = state.quantities[id] || 0;
+            if (btn.dataset.action === "inc") {
+              state.quantities[id] = current + 1;
+            } else if (btn.dataset.action === "dec" && current > 0) {
+              state.quantities[id] = current - 1;
+            }
+            updateSummary();
+          });
+        });
+      });
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const filter = btn.dataset.filter;
+          filterButtons.forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          cards.forEach((card) => {
+            const match = filter === "all" || card.dataset.category === filter;
+            card.classList.toggle("is-hidden", !match);
+          });
+        });
+      });
+
+      slotButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (btn.disabled) return;
+          slotButtons.forEach((b) => b.classList.remove("is-selected"));
+          btn.classList.add("is-selected");
+          state.selectedSlot = btn.dataset.slot;
+          updateSummary();
+        });
+      });
+
+      paymentLabels.forEach((label) => {
+        const radio = label.querySelector("input");
+        if (!radio) return;
+        radio.addEventListener("change", () => {
+          paymentLabels.forEach((l) => l.classList.remove("is-selected"));
+          label.classList.add("is-selected");
+        });
+      });
+
+      const form = document.getElementById("checkout-form");
+      const feedback = document.getElementById("checkout-feedback");
+
+      if (form && feedback) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const totalQty = Object.values(state.quantities).reduce((a, b) => a + b, 0);
+          const name = document.getElementById("customer-name").value.trim();
+          const phone = document.getElementById("customer-phone").value.trim();
+          const method = form.querySelector('input[name="payment_method"]:checked')?.value || "stripe";
+
+          if (totalQty === 0) {
+            feedback.className = "checkout-feedback is-visible is-error";
+            feedback.textContent = "Aggiungi almeno un piatto al carrello prima di procedere al pagamento.";
+            return;
+          }
+
+          if (!state.selectedSlot) {
+            feedback.className = "checkout-feedback is-visible is-error";
+            feedback.textContent = "Seleziona una fascia oraria di ritiro disponibile.";
+            return;
+          }
+
+          if (!name || !phone) {
+            feedback.className = "checkout-feedback is-visible is-error";
+            feedback.textContent = "Inserisci nome e numero di telefono per completare il ritiro.";
+            return;
+          }
+
+          const providerLabel = method === "satispay" ? "Satispay" : "Stripe Checkout";
+          feedback.className = "checkout-feedback is-visible is-success";
+          feedback.textContent = "Reindirizzamento verso " + providerLabel + " predisposto per " + name + " (ritiro ore " + state.selectedSlot + "). L'ordine sarà confermato alla ricezione del webhook.";
+        });
+      }
+
+      updateSummary();
+    })();
+  </script>
+</body>
+</html>
